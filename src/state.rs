@@ -156,7 +156,7 @@ impl SgasState {
                 match self.rackspace_client.create_node_pool(
                     gpu_node_pool,
                     None,
-                    BidPrice::new(1, 0),
+                    BidPrice::new(1, 200),
                     1,
                     &self.gpu_server_class,
                     &annotations

@@ -26,7 +26,7 @@ pub struct BidPrice {
 }
 
 impl BidPrice {
-    pub fn new(dollars: u32, milli_cents: u16) -> Self {
+    pub const fn new(dollars: u32, milli_cents: u16) -> Self {
         assert!(milli_cents < 1000);
         Self { dollars, milli_cents }
     }
@@ -188,7 +188,7 @@ impl RackspaceClient {
             ));
         }
 
-        tracing::info!("Using  {}", self.namespace);
+        tracing::info!("Using {}/{}", self.namespace, self.cloudspace);
 
         Ok(())
     }
